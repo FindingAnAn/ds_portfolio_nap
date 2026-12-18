@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Problem-Solution-Impact case study of Nguyen Anh Phuong's 10-session gold Open forecasting pipeline.">
-  <title>Gold Open Forecasting | Nguyen Anh Phuong</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260615-1">
+  <meta name="description" content="Case study of Nguyen Anh Phuong's 10-session gold futures forecasting pipeline.">
+  <title>Gold Futures Forecasting | Nguyen Anh Phuong</title>
+  <link rel="stylesheet" href="styles.css?v=20261218-1">
 </head>
 <body>
 <header class="header">
@@ -28,26 +25,26 @@
 </header>
 
 <main>
-  <section class="container case-hero reveal">
+  <section class="container case-hero">
     <div class="breadcrumbs">
       <a href="index.html">Home</a><span>/</span>
       <a href="projects.html">Projects</a><span>/</span>
-      <span>Gold Open Forecasting</span>
+      <span>Gold Futures Forecasting</span>
     </div>
     <p class="kicker">Case Study - Personal Project</p>
-    <h1>A leakage-aware <span class="gradient-text">gold Open forecasting</span> pipeline</h1>
+    <h1>Forecasting <span class="gradient-text">gold futures opening prices</span> over ten sessions</h1>
     <p class="hero-text">
-      A hybrid time-series system that combines market, macroeconomic, positioning,
-      and energy data to forecast the Open of the next 10 gold sessions.
+      Can a model beat the last closing price? I compared nine models on GC=F
+      and tracked how the validation winner performed on ten unseen sessions.
     </p>
     <div class="tag-row" style="margin-top:18px">
-      <span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span>
-      <span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">NeuralForecast</span>
-      <span class="tag">PyTorch</span><span class="tag">Rolling CV</span>
+      <span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">Parquet</span>
+      <span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">CatBoost</span>
+      <span class="tag">PatchTST</span><span class="tag">SVR</span>
     </div>
   </section>
 
-  <section class="container reveal" style="padding:28px 0 0">
+  <section class="container" style="padding:28px 0 0">
     <div class="dashboard-shell" aria-label="Gold forecasting pipeline">
       <div class="window-bar">
         <div class="dots"><span></span><span></span><span></span></div>
@@ -55,18 +52,18 @@
       </div>
       <div class="dash-content gold-flow">
         <div class="pipeline">
-          <div class="pipeline-step"><span>01</span><b>Collect</b><small>Five market and macro source adapters.</small></div>
-          <div class="pipeline-step"><span>02</span><b>Stage</b><small>Align records by safe availability date.</small></div>
-          <div class="pipeline-step"><span>03</span><b>Engineer</b><small>Build 11 auditable SQL stages.</small></div>
+          <div class="pipeline-step"><span>01</span><b>Collect</b><small>Read Yahoo Finance, FRED and CFTC.</small></div>
+          <div class="pipeline-step"><span>02</span><b>Align</b><small>Apply estimated release lags.</small></div>
+          <div class="pipeline-step"><span>03</span><b>Select features</b><small>Filter inputs with Extra Trees.</small></div>
           <div class="pipeline-step"><span>04</span><b>Benchmark</b><small>Evaluate nine model candidates.</small></div>
           <div class="pipeline-step"><span>05</span><b>Select</b><small>Rank mean RMSE over six origins.</small></div>
-          <div class="pipeline-step"><span>06</span><b>Forecast</b><small>Persist 10 Opens, intervals, and reasons.</small></div>
+          <div class="pipeline-step"><span>06</span><b>Forecast</b><small>Export prices, intervals and SHAP values.</small></div>
         </div>
         <div class="stat-grid">
-          <div class="stat"><span>Forecast target</span><b>Open 1–10</b><em>independent session horizons</em></div>
-          <div class="stat"><span>Data adapters</span><b>5</b><em>market, macro, positioning, energy</em></div>
+          <div class="stat"><span>Target</span><b>10 opens</b><em>USD per troy ounce</em></div>
+          <div class="stat"><span>Sources</span><b>3</b><em>prices, macro data, positioning</em></div>
           <div class="stat"><span>Benchmark</span><b>9 models</b><em>sequence, direct, and ensemble</em></div>
-          <div class="stat"><span>Best mean RMSE</span><b>87.07</b><em>six rolling forecast origins</em></div>
+          <div class="stat"><span>Holdout</span><b>10 sessions</b><em>Dec 4–17, 2026</em></div>
         </div>
       </div>
     </div>
@@ -74,238 +71,169 @@
 
   <section class="container section case-layout">
     <aside class="side-panel case-body">
-      <article class="card reveal">
+      <article class="card">
         <h3>Project Snapshot</h3>
         <div class="kpi-list" style="margin-top:16px">
           <div class="kpi"><span>Project type</span><b>Personal ML system</b></div>
-          <div class="kpi"><span>Problem</span><b>Direct multi-horizon regression</b></div>
-          <div class="kpi"><span>Target</span><b>Next 1–10 gold Opens</b></div>
-          <div class="kpi"><span>History</span><b>From January 2010</b></div>
+          <div class="kpi"><span>Problem</span><b>Multi-horizon forecasting</b></div>
+          <div class="kpi"><span>Target</span><b>GC=F opening price</b></div>
+          <div class="kpi"><span>Data cutoff</span><b>Dec 17, 2026</b></div>
           <div class="kpi"><span>Validation</span><b>6 rolling origins</b></div>
-          <div class="kpi"><span>Best model</span><b>Ridge-XGBoost blend</b></div>
-          <div class="kpi"><span>Result</span><b>RMSE 87.07 · MAPE 1.66%</b></div>
+          <div class="kpi"><span>Validation winner</span><b>SVR</b></div>
+          <div class="kpi"><span>Test MAE</span><b>61.08 USD/oz</b></div>
           <div class="kpi"><span>Output</span><b>10 forecasts + intervals</b></div>
         </div>
         <div class="project-actions" style="margin-top:20px">
-          <a class="btn-gh" href="https://github.com/FindingAnAn/goldprice_prediction" target="_blank" rel="noreferrer">Source Repository</a>
+          <a class="btn-gh" href="https://github.com/FindingAnAn/goldprice_prediction" target="_blank" rel="noreferrer">GitHub repository</a>
+          <a class="btn-case" href="https://kim-gold-gcf.vercel.app/" target="_blank" rel="noreferrer">Forecast dashboard</a>
         </div>
       </article>
 
-      <article class="card card-grey reveal">
+      <article class="card card-grey">
         <h3>Design Principle</h3>
-        <p>Use only information available at each forecast cutoff, purge horizon labels, and compare every candidate on the same rolling origins.</p>
+        <p>Choose the model before looking at the test window. Compare its forecasts with the same closing price held constant for all ten sessions.</p>
       </article>
 
-      <article class="card reveal">
+      <article class="card">
         <h3>Case Study</h3>
         <ol class="case-index">
           <li><a href="#problem">Problem</a></li>
-          <li><a href="#solution">Solution</a></li>
-          <li><a href="#impact">Impact</a></li>
+          <li><a href="#solution">Approach</a></li>
+          <li><a href="#impact">Results</a></li>
           <li><a href="#evidence">Evidence and limits</a></li>
         </ol>
       </article>
     </aside>
 
     <div class="case-body">
-      <article class="card reveal sar-section" id="problem">
+      <article class="card sar-section" id="problem">
         <div class="sar-heading">
           <span class="sar-letter">P</span>
           <div>
             <p class="section-eyebrow">Problem</p>
-            <h2>Gold forecasting required point-in-time data and a fair multi-horizon benchmark</h2>
+            <h2>Market data and economic reports arrive on different schedules</h2>
           </div>
         </div>
 
-        <div class="sar-grid">
-          <div class="sar-card">
-            <span>Data boundary</span>
-            <b>Signals arrive at different frequencies and release times</b>
-            <p>Prices, yields, volatility, policy risk, oil, and CFTC positions could not be joined by date alone.</p>
-          </div>
-          <div class="sar-card">
-            <span>Model uncertainty</span>
-            <b>Complex sequence models do not automatically perform best</b>
-            <p>The project needed simple controls and tabular challengers beside deep time-series models.</p>
-          </div>
-          <div class="sar-card">
-            <span>Horizon risk</span>
-            <b>Recursive forecasts can accumulate error</b>
-            <p>Each future session needed an independent target and estimator rather than feeding predictions back into the model.</p>
-          </div>
-          <div class="sar-card">
-            <span>Evidence need</span>
-            <b>Every result had to remain reproducible</b>
-            <p>Data hashes, metrics, models, forecasts, resource use, and later realized Opens needed one run identity.</p>
-          </div>
-        </div>
+        <p>Gold trades daily, while economic data and positioning reports arrive later. I aligned each observation to its estimated release date before comparing all models at the same forecast dates.</p>
 
         <div class="label-rule">
-          <div><span>Input contract</span><b>Information known after the latest completed gold session</b></div>
-          <div><span>Target contract</span><b>Gold Open for each of the next 10 sessions</b></div>
+          <div><span>Input</span><b>Prices, yields and positioning available at the forecast cutoff</b></div>
+          <div><span>Output</span><b>Ten GC=F opening prices in USD per troy ounce</b></div>
         </div>
       </article>
 
-      <article class="card reveal sar-section" id="solution">
+      <article class="card sar-section" id="solution">
         <div class="sar-heading">
-          <span class="sar-letter">S</span>
+          <span class="sar-letter">A</span>
           <div>
-            <p class="section-eyebrow">Solution</p>
-            <h2>I built a hybrid benchmark with explicit point-in-time controls</h2>
+            <p class="section-eyebrow">Approach</p>
+            <h2>How I built and tested the forecasts</h2>
           </div>
         </div>
 
         <h3 class="block-title">1. Multi-source ingestion</h3>
         <div class="source-grid">
-          <div><span>Yahoo Finance</span><b>Gold OHLCV, DXY, silver, equities, VIX, rates, and ETF proxies</b></div>
-          <div><span>FRED</span><b>Yields, real yield, inflation expectations, EPU, and credit spread</b></div>
-          <div><span>CFTC</span><b>COMEX gold positioning joined from a conservative availability date</b></div>
-          <div><span>EIA</span><b>WTI and Brent prices with Yahoo Finance fallback</b></div>
-          <div><span>FreeGoldAPI</span><b>Historical fallback prices and gold-silver ratio data</b></div>
+          <div><span>Yahoo Finance</span><b>GC=F prices and volume plus six related markets</b></div>
+          <div><span>FRED</span><b>Nominal and real ten-year yields and economic policy uncertainty</b></div>
+          <div><span>CFTC</span><b>Gold futures positioning by trader group</b></div>
+
         </div>
 
-        <h3 class="block-title">2. Three-layer data architecture</h3>
+        <h3 class="block-title">2. Reproducible data preparation</h3>
         <div class="layer-flow">
-          <div><span>Raw</span><b>Source-level tables</b><small>Preserve downloaded records</small></div>
+          <div><span>Raw</span><b>Parquet snapshots</b><small>Three inputs per run</small></div>
           <i>→</i>
-          <div><span>Staging</span><b>Daily master table</b><small>Clean, align, deduplicate</small></div>
+          <div><span>PySpark</span><b>Session table</b><small>Align to gold trading dates</small></div>
           <i>→</i>
-          <div><span>Features</span><b>Model-ready signals</b><small>Reusable SQL transformations</small></div>
+          <div><span>Features</span><b>Regression inputs</b><small>Freeze before validation</small></div>
         </div>
 
-        <h3 class="block-title">3. Eleven-stage SQL feature system</h3>
+        <h3 class="block-title">3. Selecting predictors for direct regression</h3>
         <div class="feature-grid">
-          <div><b>Technical state</b><span>OHLCV, returns, gaps, SMA, EMA, Bollinger, RSI, MACD, ADX, and stochastic</span></div>
-          <div><b>Multi-scale history</b><span>Lags and rolling statistics over 5, 10, 21, 63, 126, and 252 sessions</span></div>
-          <div><b>Cross-asset drivers</b><span>DXY, equities, silver, oil, VIX, rates, and ETF returns</span></div>
-          <div><b>Macro and risk</b><span>Real yield, EPU, credit spread, curve slope, and inflation expectations</span></div>
-          <div><b>Positioning</b><span>CFTC managed-money, producer, swap-dealer, age, change, and z-score signals</span></div>
-          <div><b>Seasonality</b><span>Month, quarter, year progress, cyclic calendar terms, and prior-year analogs</span></div>
-          <div><b>Market regimes</b><span>Leakage-safe analogs based on historical momentum and volatility</span></div>
-          <div><b>Controlled run</b><span>146 direct-model features; sequence inputs used 1 or 15 variables by architecture</span></div>
+          <div><b>Price history</b><span>Returns, volatility and rolling price distributions</span></div>
+          <div><b>Lookback periods</b><span>10, 21, 63, 126 and 252 trading sessions</span></div>
+          <div><b>Cross-market signals</b><span>Relative movements across gold and related markets</span></div>
+          <div><b>Macro conditions</b><span>Yields and policy uncertainty</span></div>
+          <div><b>Positioning</b><span>Changes calculated by report before joining daily prices</span></div>
+          <div><b>Seasonality</b><span>Compare ten-session means with the prior quarter and year</span></div>
+          <div><b>Selection</b><span>Remove low-variance and redundant inputs, then rank groups and individual features with Extra Trees</span></div>
+          <div><b>Dec 17 snapshot</b><span>115 of 293 candidates retained for regression. Sequence models use opening prices.</span></div>
         </div>
 
         <div class="anti-leakage-board">
-          <div><span>Target isolation</span><b>Future labels stay outside the master feature table and future-name prefixes are blocked.</b></div>
-          <div><span>Horizon purge</span><b>Horizon h trains only through cutoff − h, with a 10-session purge boundary.</b></div>
-          <div><span>Release timing</span><b>CFTC joins after report availability; monthly FRED fields without vintage timestamps are excluded.</b></div>
-          <div><span>Historical transforms</span><b>No backward-fill; seasonal analogs must be at least one year before the forecast date.</b></div>
+          <div><span>Target</span><b>Predict the log ratio of the future open to the current close.</b></div>
+          <div><span>Training cutoff</span><b>For horizon h, the last training row is h sessions behind the forecast origin.</b></div>
+          <div><span>Release assumptions</span><b>Allow one calendar day for FRED and three for CFTC. Actual publication dates can differ.</b></div>
+          <div><span>Feature selection</span><b>Use three expanding folds with ten-session gaps before the first validation origin.</b></div>
         </div>
 
-        <h3 class="block-title">4. Hybrid model benchmark</h3>
+        <h3 class="block-title">4. Nine forecasting models</h3>
         <div class="model-family-grid">
-          <span>TiDE</span>
+          <span>Elastic Net</span>
           <span>PatchTST</span>
-          <span>N-HiTS</span>
-          <span>DLinear</span>
+          <span>Random Forest</span>
+          <span>CatBoost</span>
           <span>NLinear</span>
-          <span>RidgeDirect</span>
+          <span>SVR</span>
           <span>XGBoostDirect</span>
           <span>LightGBMDirect</span>
           <span>Ridge-XGBoost Blend</span>
         </div>
         <div class="governance-flow">
-          <div><span>Targets</span><b>Sequence log(Open); direct log return</b></div>
+          <div><span>Inputs</span><b>Open history or tabular features</b></div>
           <i>→</i>
-          <div><span>Fit</span><b>Independent horizon models</b></div>
+          <div><span>Fit</span><b>Sequence or direct regression</b></div>
           <i>→</i>
           <div><span>Validate</span><b>6 rolling forecast origins</b></div>
           <i>→</i>
           <div><span>Select</span><b>Mean RMSE at h=1, 3, 5, 7, 10</b></div>
         </div>
 
-        <h3 class="block-title">5. Reproducible execution</h3>
-        <div class="architecture-grid">
-          <div class="architecture-card"><span>CLI 01</span><b>Full refresh</b><p>Re-ingest history from 2010 and rebuild staging and features.</p></div>
-          <div class="architecture-card"><span>CLI 02</span><b>Controlled benchmark</b><p>Run sequence and direct candidates on the same rolling origins.</p></div>
-          <div class="architecture-card"><span>CLI 03</span><b>Open forecast</b><p>Refit the selected model and generate 10 session-level forecasts.</p></div>
-          <div class="architecture-card"><span>CLI 04</span><b>Run tracking</b><p>Persist logs, metrics, models, forecasts, resources, and reconciliation state.</p></div>
-        </div>
       </article>
 
-      <article class="card reveal sar-section" id="impact">
+      <article class="card sar-section" id="impact">
         <div class="sar-heading">
-          <span class="sar-letter">I</span>
+          <span class="sar-letter">R</span>
           <div>
-            <p class="section-eyebrow">Impact</p>
-            <h2>A measurable benchmark improvement with traceable forecast outputs</h2>
+            <p class="section-eyebrow">Results</p>
+            <h2>The last close beat SVR on ten unseen sessions</h2>
           </div>
         </div>
 
-        <div class="result-board">
-          <div><span>Selected model</span><b>Ridge-XGBoost Blend</b><small>Best mean rolling RMSE across nine candidates</small></div>
-          <div><span>Mean RMSE</span><b>87.07</b><small>Versus 136.41 for the PatchTST benchmark</small></div>
-          <div><span>Mean MAE</span><b>74.84</b><small>Across horizons 1, 3, 5, 7, and 10</small></div>
-          <div><span>Mean MAPE</span><b>1.66%</b><small>Controlled six-origin benchmark</small></div>
-          <div><span>RMSE reduction</span><b>36.17%</b><small>Relative to PatchTST on the same evaluation origins</small></div>
-          <div><span>Direct-model input</span><b>146 features</b><small>Selected run with a 1,260-session training window</small></div>
-        </div>
-
+        <p>SVR ranked first across six validation windows with a mean RMSE of 104.24 USD/oz and MAPE of 2.25%. I kept that selection fixed for the December 4–17, 2026 test.</p>
+        <p>The December 3 close had a mean absolute error (MAE) of 46.55 USD/oz, compared with 61.08 for SVR. Elastic Net had the lowest test MAE, a result available only after the ten sessions ended.</p>
         <div class="mini-panels">
           <div class="chart-card">
-            <div class="chart-head"><strong>Controlled Benchmark</strong><span>mean over six origins</span></div>
+            <div class="chart-head"><strong>Selected comparisons</strong><span>USD/oz · 10 sessions</span></div>
             <table class="mock-table">
-              <tr><th>Model</th><th>RMSE</th><th>MAPE</th></tr>
-              <tr><td>Ridge-XGBoost Blend</td><td>87.07</td><td><span class="score high">1.66%</span></td></tr>
-              <tr><td>XGBoostDirect</td><td>93.82</td><td><span class="score mid">1.78%</span></td></tr>
-              <tr><td>RidgeDirect</td><td>95.55</td><td><span class="score mid">1.87%</span></td></tr>
-              <tr><td>PatchTST</td><td>136.41</td><td><span class="score low">2.34%</span></td></tr>
+              <tr><th>Model</th><th>MAE</th><th>RMSE</th></tr>
+              <tr><td>Elastic Net</td><td>34.87</td><td>44.82</td></tr>
+              <tr><td>CatBoost</td><td>35.36</td><td>48.38</td></tr>
+              <tr><td>Last close</td><td>46.55</td><td>53.60</td></tr>
+              <tr><td>SVR</td><td>61.08</td><td>71.42</td></tr>
             </table>
           </div>
           <div class="chart-card">
-            <div class="chart-head"><strong>Forecast Artifact</strong><span>inspectable</span></div>
+            <div class="chart-head"><strong>Dashboard outputs</strong></div>
             <div class="monitor-stack">
-              <div><b>Ten session-level Opens</b><span>Each horizon has an independent prediction rather than recursive inference.</span></div>
-              <div><b>Uncertainty ranges</b><span>Empirical 80% and 95% residual intervals are stored per forecast step.</span></div>
-              <div><b>Directional context</b><span>UP, DOWN, or FLAT plus three rule-based economic evidence signals.</span></div>
+              <div><b>Price path</b><span>One opening price for each of ten sessions.</span></div>
+              <div><b>Intervals</b><span>80% and 95% ranges use just seven errors per horizon, including the test window.</span></div>
+              <div><b>Attribution</b><span>The dashboard shows three leading SHAP contributions per horizon relative to a 21-session median reference.</span></div>
               <div><b>Reconciliation</b><span>Realized Opens and errors are added after forecast dates become observable.</span></div>
             </div>
           </div>
         </div>
 
-        <h3 class="block-title">My ownership</h3>
-        <div class="ownership-grid">
-          <span>Data-source integration</span>
-          <span>PostgreSQL schemas</span>
-          <span>Cleaning pipeline</span>
-          <span>SQL feature engineering</span>
-          <span>Leakage controls</span>
-          <span>Rolling-origin validation</span>
-          <span>Deep sequence benchmark</span>
-          <span>Direct multi-horizon models</span>
-          <span>Forecast reconciliation</span>
-          <span>Experiment observability</span>
-          <span>Tests and documentation</span>
-        </div>
       </article>
 
-      <article class="card card-grey reveal" id="evidence">
-        <p class="section-eyebrow">Evidence And Limits</p>
-        <h2>Architecture claims are separated from performance claims</h2>
-        <div class="two-col">
-          <div class="chart-card">
-            <div class="chart-head"><strong>Verified in repository</strong></div>
-            <ul class="compact-list">
-              <li>Five ingestion adapters and four PostgreSQL schemas</li>
-              <li>Eleven SQL stages with target isolation</li>
-              <li>Nine benchmark candidates across sequence and tabular families</li>
-              <li>Completed run with 146 features and six rolling origins</li>
-              <li>RMSE 87.07 and MAPE 1.66% for the selected blend</li>
-            </ul>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head"><strong>Current limits</strong></div>
-            <ul class="compact-list">
-              <li>Only six forecast origins; the performance estimate remains uncertain</li>
-              <li>Daily FRED history still has vintage and revision risk without ALFRED</li>
-              <li>Forecast dates use a US business-day estimate, not the official CME calendar</li>
-              <li>Intervals are empirical and evidence signals are rule-based, not causal</li>
-              <li>Research pipeline, not a trading strategy or financial advice</li>
-            </ul>
-          </div>
-        </div>
+      <article class="card card-grey" id="evidence">
+        <p class="section-eyebrow">Evidence and limits</p>
+        <h2>What the benchmark can tell us</h2>
+        <p>One holdout cannot establish a lasting advantage. Revised FRED values and delayed releases can affect the historical comparison. Forecast dates follow an estimated US business calendar.</p>
+        <p>The dashboard updates with each run. These results use the December 17, 2026 snapshot. SHAP describes model responses and cannot establish causality.</p>
         <div class="project-actions">
-          <a class="btn-case" href="https://github.com/FindingAnAn/goldprice_prediction" target="_blank" rel="noreferrer">Inspect the Implementation</a>
+          <a class="btn-case" href="https://github.com/FindingAnAn/goldprice_prediction" target="_blank" rel="noreferrer">View source code</a>
         </div>
       </article>
     </div>

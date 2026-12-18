@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Selected data science, machine learning, and applied research projects by Nguyen Anh Phuong.">
   <title>Projects | Nguyen Anh Phuong</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260615-1">
+  <link rel="stylesheet" href="styles.css?v=20261218-1">
 </head>
 <body>
 <header class="header">
@@ -28,42 +25,39 @@
 </header>
 
 <main>
-  <section class="container projects-hero reveal">
+  <section class="container projects-hero">
     <div>
       <p class="kicker">Selected Work</p>
-      <h1>Systems built around <span class="gradient-text">real decisions</span></h1>
+      <h1>Machine learning and applied research</h1>
     </div>
     <p>
-      Three projects across production machine learning, time-series forecasting,
-      and published embedded-AI research. Each case study follows a
-      Problem–Solution–Impact structure.
+      I built a churn warning system and a gold futures forecasting pipeline. At HUST, I worked on the audio features for an embedded respiratory sound classifier.
     </p>
   </section>
 
-  <section class="container projects-overview reveal" aria-label="Project areas">
-    <div><span>01</span><b>Production ML</b><small>B2B retention decision support</small></div>
-    <div><span>02</span><b>Forecasting</b><small>Multi-source financial pipeline</small></div>
+  <section class="container projects-overview" aria-label="Project areas">
+    <div><span>01</span><b>Production ML</b><small>Monthly call lists</small></div>
+    <div><span>02</span><b>Forecasting</b><small>Gold futures prices</small></div>
     <div><span>03</span><b>Applied Research</b><small>FPGA respiratory classification</small></div>
   </section>
 
   <section class="container section projects-list-section">
     <div class="projects-list">
-      <article class="project-card project-card-featured reveal">
+      <article class="project-card project-card-featured">
         <div class="project-visual project-visual-churn">
           <div class="project-visual-head">
-            <span>Flagship Project</span>
-            <b>Production decision flow</b>
+            <span>Churn warning</span><b>Monthly workflow</b>
           </div>
           <div class="project-flow">
             <div><span>01</span><b>Data</b><small>Monthly B2B behavior</small></div>
             <i>→</i>
-            <div><span>02</span><b>Risk</b><small>Governed XGBoost score</small></div>
+            <div><span>02</span><b>Risk</b><small>XGBoost ensemble</small></div>
             <i>→</i>
-            <div><span>03</span><b>Outreach</b><small>Prioritized CSKH list</small></div>
+            <div><span>03</span><b>Outreach</b><small>Ranked call list</small></div>
           </div>
           <div class="project-visual-stats">
             <div><span>Horizon</span><b>2 months</b></div>
-            <div><span>Features</span><b>66</b></div>
+            <div><span>Features</span><b>50</b></div>
             <div><span>Pipeline</span><b>5 DAGs</b></div>
           </div>
         </div>
@@ -75,40 +69,40 @@
           </div>
           <h2>B2B Churn Warning System</h2>
           <p>
-            Built an end-to-end warning system that converts sparse churn evidence
-            and monthly customer behavior into a capacity-aware retention list.
+            I built a monthly call list for customer care using shipment history
+            and an XGBoost ensemble trained with incomplete churn labels.
           </p>
           <div class="project-sar">
-            <div><span>Problem</span><b>Customer care needed focused churn and delay signals</b></div>
-            <div><span>Solution</span><b>Built batch scoring and delivery-delay reporting pipeline</b></div>
-            <div><span>Impact</span><b>Retained 900+ customers and guided operations fixes</b></div>
+            <div><span>Problem</span><b>Limited call capacity and sparse confirmed churn labels</b></div>
+            <div><span>Approach</span><b>Select the threshold with F0.5 and check ranking quality with PR-AUC</b></div>
+            <div><span>April 2026</span><b>The campaign reported 900+ retained customers from 15,000 contacts</b></div>
           </div>
           <div class="tag-row">
             <span class="tag">Airflow</span><span class="tag">XGBoost</span><span class="tag">PostgreSQL</span>
-            <span class="tag">Kubernetes</span><span class="tag">Prometheus</span><span class="tag">PSI / KS</span>
+            <span class="tag">Kubernetes</span><span class="tag">PU learning</span><span class="tag">F0.5</span>
           </div>
           <div class="project-actions">
             <a class="btn-case" href="case-study-churn.html">Read Case Study</a>
-            <a class="btn-gh" href="https://github.com/FindingAnAn/crm_churn_warning" target="_blank" rel="noreferrer">GitHub Repo</a>
+            <a class="btn-gh" href="https://github.com/FindingAnAn/crm_churn_warning" target="_blank" rel="noreferrer">GitHub repository</a>
           </div>
         </div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card">
         <div class="project-visual project-visual-gold">
           <div class="project-visual-head">
             <span>Forecasting System</span>
-            <b>Market data to 10-session Open forecasts</b>
+            <b>Ten opening prices per forecast</b>
           </div>
           <div class="project-layer-stack">
-            <div><span>Raw</span><b>5 source adapters</b></div>
-            <div><span>Staging</span><b>Point-in-time daily table</b></div>
-            <div><span>Features</span><b>11 SQL stages</b></div>
+            <div><span>Inputs</span><b>Yahoo, FRED, CFTC</b></div>
+            <div><span>PySpark</span><b>Session snapshots</b></div>
+            <div><span>Selection</span><b>Extra Trees</b></div>
           </div>
           <div class="project-visual-stats">
-            <div><span>Target</span><b>Open 1–10</b></div>
+            <div><span>Target</span><b>10 opens</b></div>
             <div><span>Validation</span><b>6 origins</b></div>
-            <div><span>Best RMSE</span><b>87.07</b></div>
+            <div><span>Models</span><b>9</b></div>
           </div>
         </div>
 
@@ -117,38 +111,38 @@
             <div class="pmap-num">02 - Personal Project</div>
             <span class="project-type">Forecasting</span>
           </div>
-          <h2>Gold Open Forecasting Pipeline</h2>
+          <h2>Gold Futures Forecasting</h2>
           <p>
-            Forecasts the Gold Futures Open for the next 10 sessions by benchmarking
-            deep sequence models and direct tabular models on leakage-controlled data.
+            I forecast GC=F opening prices for ten sessions and track how each forecast
+            compares with the actual open and the last closing price.
           </p>
           <div class="project-sar">
-            <div><span>Problem</span><b>Multi-horizon forecasts required point-in-time market and macro signals</b></div>
-            <div><span>Solution</span><b>Benchmarked nine sequence, direct, and ensemble candidates</b></div>
-            <div><span>Impact</span><b>Blend reduced mean RMSE by 36.17% versus PatchTST</b></div>
+            <div><span>Problem</span><b>Market and macro data become available at different times</b></div>
+            <div><span>Approach</span><b>Compare nine models across six rolling windows</b></div>
+            <div><span>Dec 17, 2026</span><b>Holdout MAE was 61.08 USD/oz for SVR and 46.55 for the last close</b></div>
           </div>
           <div class="tag-row">
-            <span class="tag">PostgreSQL</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span>
-            <span class="tag">NeuralForecast</span><span class="tag">PyTorch</span><span class="tag">Rolling CV</span>
+            <span class="tag">PySpark</span><span class="tag">Parquet</span><span class="tag">SHAP</span>
+            <span class="tag">SVR</span><span class="tag">PatchTST</span><span class="tag">Rolling CV</span>
           </div>
           <div class="project-actions">
             <a class="btn-case" href="case-study-gold.html">Read Case Study</a>
-            <a class="btn-gh" href="https://github.com/FindingAnAn/goldprice_prediction" target="_blank" rel="noreferrer">GitHub Repo</a>
+            <a class="btn-gh" href="https://github.com/FindingAnAn/goldprice_prediction" target="_blank" rel="noreferrer">GitHub repository</a>
           </div>
         </div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card">
         <div class="project-visual project-visual-research">
           <div class="project-visual-head">
             <span>Published Research</span>
-            <b>Hierarchical embedded diagnosis</b>
+            <b>Embedded sound classification</b>
           </div>
           <div class="project-hierarchy">
-            <div><span>L1</span><b>Signal quality</b></div>
-            <div><span>L2</span><b>Healthy vs abnormal</b></div>
-            <div><span>L3</span><b>Disease family</b></div>
-            <div><span>L4</span><b>Final class</b></div>
+            <div><span>Input</span><b>Respiratory recordings</b></div>
+            <div><span>Features</span><b>Full recordings and short frames</b></div>
+            <div><span>Models</span><b>Random Forest and ANN</b></div>
+            <div><span>Output</span><b>One of five classes</b></div>
           </div>
           <div class="project-visual-stats">
             <div><span>Classes</span><b>5</b></div>
@@ -169,8 +163,8 @@
           </p>
           <div class="project-sar">
             <div><span>Problem</span><b>Respiratory screening depended on specialist lung-sound interpretation</b></div>
-            <div><span>Solution</span><b>Built sound features for an FPGA-ready classifier</b></div>
-            <div><span>Impact</span><b>Published five-class diagnostic support in IEEE Access</b></div>
+            <div><span>Approach</span><b>Built sound features for an FPGA-ready classifier</b></div>
+            <div><span>Results</span><b>The team reported 98.81% accuracy across five classes in IEEE Access</b></div>
           </div>
           <div class="tag-row">
             <span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">ANN</span>

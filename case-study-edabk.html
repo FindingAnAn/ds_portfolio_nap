@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Problem-Solution-Impact case study of an FPGA-based respiratory disease classification system published in IEEE Access.">
+  <meta name="description" content="Case study of an FPGA-based respiratory disease classification system published in IEEE Access.">
   <title>Respiratory Disease Classification | Nguyen Anh Phuong</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260615-1">
+  <link rel="stylesheet" href="styles.css?v=20261218-1">
 </head>
 <body>
 <header class="header">
@@ -28,7 +25,7 @@
 </header>
 
 <main>
-  <section class="container case-hero reveal">
+  <section class="container case-hero">
     <div class="breadcrumbs">
       <a href="index.html">Home</a><span>/</span>
       <a href="projects.html">Projects</a><span>/</span>
@@ -46,7 +43,7 @@
     </div>
   </section>
 
-  <section class="container reveal" style="padding:28px 0 0">
+  <section class="container" style="padding:28px 0 0">
     <div class="dashboard-shell" aria-label="Respiratory classification workflow">
       <div class="window-bar">
         <div class="dots"><span></span><span></span><span></span></div>
@@ -62,7 +59,7 @@
           <div class="pipeline-step"><span>06</span><b>Deploy</b><small>FPGA-integrated inference.</small></div>
         </div>
         <div class="stat-grid">
-          <div class="stat"><span>Target classes</span><b>5 diseases</b><em>including healthy</em></div>
+          <div class="stat"><span>Target</span><b>5 classes</b><em>including healthy</em></div>
           <div class="stat"><span>Architecture</span><b>4 layers</b><em>hierarchical decision</em></div>
           <div class="stat"><span>Accuracy</span><b>98.81%</b><em>reported system result</em></div>
           <div class="stat"><span>Energy</span><b>52.5% lower</b><em>than CPU-GPU baseline</em></div>
@@ -73,7 +70,7 @@
 
   <section class="container section case-layout">
     <aside class="side-panel case-body">
-      <article class="card reveal">
+      <article class="card">
         <h3>Project Snapshot</h3>
         <div class="kpi-list" style="margin-top:16px">
           <div class="kpi"><span>Institution</span><b>EDABK Lab, HUST</b></div>
@@ -89,54 +86,33 @@
         </div>
       </article>
 
-      <article class="card card-grey reveal">
+      <article class="card card-grey">
         <h3>Clinical Principle</h3>
         <p>Support screening and diagnostic review. The system does not replace a physician.</p>
       </article>
 
-      <article class="card reveal">
+      <article class="card">
         <h3>Case Study</h3>
         <ol class="case-index">
           <li><a href="#problem">Problem</a></li>
-          <li><a href="#solution">Solution</a></li>
-          <li><a href="#impact">Impact</a></li>
+          <li><a href="#solution">Approach</a></li>
+          <li><a href="#impact">Results</a></li>
           <li><a href="#evidence">Evidence and limits</a></li>
         </ol>
       </article>
     </aside>
 
     <div class="case-body">
-      <article class="card reveal sar-section" id="problem">
+      <article class="card sar-section" id="problem">
         <div class="sar-heading">
           <span class="sar-letter">P</span>
           <div>
             <p class="section-eyebrow">Problem</p>
-            <h2>Respiratory screening relied heavily on specialist auscultation</h2>
+            <h2>How can a device classify respiratory sounds locally?</h2>
           </div>
         </div>
 
-        <div class="sar-grid">
-          <div class="sar-card">
-            <span>Current process</span>
-            <b>Doctors manually interpreted lung sounds</b>
-            <p>Screening depended on clinical experience and careful listening.</p>
-          </div>
-          <div class="sar-card">
-            <span>Access gap</span>
-            <b>Specialists were not always available</b>
-            <p>Resource-limited settings needed accessible diagnostic support.</p>
-          </div>
-          <div class="sar-card">
-            <span>Clinical challenge</span>
-            <b>Diseases share similar acoustic signs</b>
-            <p>Crackles and wheezes appear at different temporal resolutions.</p>
-          </div>
-          <div class="sar-card">
-            <span>Deployment need</span>
-            <b>Point-of-care use required local inference</b>
-            <p>The system needed efficient operation without cloud dependency.</p>
-          </div>
-        </div>
+        <p>The team needed to capture both patterns across a recording and brief sounds such as crackles. The classifier also had to run on the device without a network connection.</p>
 
         <div class="label-rule">
           <div><span>Clinical role</span><b>Assist screening and diagnostic review</b></div>
@@ -144,11 +120,11 @@
         </div>
       </article>
 
-      <article class="card reveal sar-section" id="solution">
+      <article class="card sar-section" id="solution">
         <div class="sar-heading">
-          <span class="sar-letter">S</span>
+          <span class="sar-letter">A</span>
           <div>
-            <p class="section-eyebrow">Solution</p>
+            <p class="section-eyebrow">Approach</p>
             <h2>We combined multi-resolution audio analysis with embedded inference</h2>
           </div>
         </div>
@@ -195,12 +171,12 @@
         </div>
       </article>
 
-      <article class="card reveal sar-section" id="impact">
+      <article class="card sar-section" id="impact">
         <div class="sar-heading">
-          <span class="sar-letter">I</span>
+          <span class="sar-letter">R</span>
           <div>
-            <p class="section-eyebrow">Impact</p>
-            <h2>A published five-class diagnostic support system</h2>
+            <p class="section-eyebrow">Results</p>
+            <h2>The team reported 98.81% accuracy across five classes</h2>
           </div>
         </div>
 
@@ -208,45 +184,15 @@
           <div><span>Classification</span><b>98.81% accuracy</b><small>Reported across five target classes</small></div>
           <div><span>Efficiency</span><b>52.5% lower energy</b><small>Compared with CPU-GPU baseline</small></div>
           <div><span>Deployment</span><b>On-device inference</b><small>Designed for FPGA integration</small></div>
-          <div><span>Clinical value</span><b>Screening support</b><small>Provides an additional review signal</small></div>
           <div><span>Research output</span><b>IEEE Access</b><small>Volume 13, pages 93017-93032</small></div>
-          <div><span>Recognition</span><b>Best thesis award</b><small>HUST defense committee</small></div>
         </div>
 
-        <h3 class="block-title">My ownership</h3>
-        <div class="ownership-grid">
-          <span>Recording-level features</span>
-          <span>Frame-level features</span>
-          <span>Multi-resolution analysis</span>
-          <span>Experimental evaluation</span>
-          <span>Embedded-AI research</span>
-          <span>Paper contribution</span>
-        </div>
       </article>
 
-      <article class="card card-grey reveal" id="evidence">
-        <p class="section-eyebrow">Evidence And Limits</p>
-        <h2>Published evidence with a clear clinical boundary</h2>
-        <div class="two-col">
-          <div class="chart-card">
-            <div class="chart-head"><strong>Published evidence</strong></div>
-            <ul class="compact-list">
-              <li>Peer-reviewed IEEE Access paper</li>
-              <li>Five-class system evaluation</li>
-              <li>FPGA energy comparison</li>
-              <li>Documented hierarchical architecture</li>
-            </ul>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head"><strong>Current limits</strong></div>
-            <ul class="compact-list">
-              <li>Research prototype, not a certified medical device</li>
-              <li>Performance depends on recording quality</li>
-              <li>External clinical validation is still required</li>
-              <li>Final diagnosis remains with clinicians</li>
-            </ul>
-          </div>
-        </div>
+      <article class="card card-grey" id="evidence">
+        <p class="section-eyebrow">Evidence and limits</p>
+        <h2>Scope of the study</h2>
+        <p>The paper reports results on ICBHI 2017 recordings. Performance can vary with recording quality. Clinical use would require independent validation.</p>
         <div class="project-actions">
           <a class="btn-case" href="https://doi.org/10.1109/ACCESS.2025.3573162" target="_blank" rel="noreferrer">Read the Publication</a>
         </div>

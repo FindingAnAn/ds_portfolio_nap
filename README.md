@@ -4,8 +4,8 @@ A static portfolio website presenting my work in data science, machine learning,
 
 ## Featured Projects
 
-- **B2B Churn Warning System** - Production-oriented ML pipeline for Vietnam Post.
-- **Gold Open Forecasting** - Leakage-aware 10-session forecasting with hybrid sequence and direct models.
+- **B2B Churn Warning System** - Rank active accounts for monthly outreach using XGBoost. Select the call threshold with F0.5 and evaluate ranking with average precision.
+- **Gold Futures Forecasting** - Ten-session GC=F forecasts with PySpark, nine models and a last-close benchmark.
 - **Respiratory Disease Classification** - FPGA-based research published in IEEE Access.
 
 ## Run Locally

@@ -1,64 +1,32 @@
-/* ── Nav toggle ───────────────────────── */
-const navToggle = document.querySelector('[data-nav-toggle]');
-const nav = document.querySelector('[data-nav]');
-if (navToggle && nav) {
-  navToggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(open));
-  });
-}
+const menu = document.querySelector("[data-nav-toggle]");
+const navigation = document.querySelector("[data-nav]");
 
-/* ── Scroll reveal ────────────────────── */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.08 });
+menu.addEventListener("click", () => {
+  const open = navigation.classList.toggle("open");
+  menu.setAttribute("aria-expanded", String(open));
+});
 
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
-/* ── Footer year ──────────────────────── */
-const year = document.querySelector('[data-year]');
-if (year) year.textContent = new Date().getFullYear();
+// Derive visible months from entries so each event needs only one category.
+const filters = document.querySelectorAll(".tl-filter-btn");
+for (const button of filters) {
+  button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+  button.addEventListener("click", () => {
+    for (const option of filters) {
+      option.classList.toggle("active", option === button);
+      option.setAttribute("aria-pressed", String(option === button));
+    }
 
-/* ── Timeline filter ──────────────────── */
-const filterBar = document.getElementById('filter-bar');
-if (filterBar) {
-  const btns = filterBar.querySelectorAll('.tl-filter-btn');
-  const monthBlocks = document.querySelectorAll('.tl-month-block');
-
-  btns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      // Update active button
-      btns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-
-      monthBlocks.forEach((block) => {
-        if (filter === 'all') {
-          block.classList.remove('hidden');
-          // Show all entries
-          block.querySelectorAll('.tl-entry').forEach(e => e.style.display = '');
-        } else {
-          const types = (block.dataset.types || '').split(' ');
-          if (types.includes(filter)) {
-            block.classList.remove('hidden');
-            // Hide entries that don't match the filter
-            block.querySelectorAll('.tl-entry').forEach(entry => {
-              entry.style.display = entry.dataset.type === filter ? '' : 'none';
-            });
-          } else {
-            block.classList.add('hidden');
-          }
-        }
-      });
-
-      // Hide year blocks that have no visible months
-      document.querySelectorAll('.tl-year-block').forEach(yearBlock => {
-        const visibleMonths = yearBlock.querySelectorAll('.tl-month-block:not(.hidden)');
-        yearBlock.style.display = visibleMonths.length === 0 ? 'none' : '';
-      });
-    });
+    const filter = button.dataset.filter;
+    for (const entry of document.querySelectorAll(".tl-entry")) {
+      entry.hidden = filter !== "all" && entry.dataset.type !== filter;
+    }
+    for (const month of document.querySelectorAll(".tl-month-block")) {
+      month.hidden = !month.querySelector(".tl-entry:not([hidden])");
+    }
+    for (const year of document.querySelectorAll(".tl-year-block")) {
+      year.hidden = !year.querySelector(".tl-month-block:not([hidden])");
+    }
   });
 }
